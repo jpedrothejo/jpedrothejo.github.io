@@ -6,16 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>jpedro's Website - Projects</title>
   <link href="/scripts/style.css" rel="stylesheet" type="text/css" media="all">
-  <link rel="icon" href="images/site icon.ico">
+  <link rel="icon" href="/images/favicon.png">
   <script src="/scripts/settings.js"></script>
-  <script src="/scripts/language-popup.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof window.showLanguagePopup === 'function' && localStorage.getItem('languagePromptShown') !== '1') {
-        window.showLanguagePopup({ firstTime: true });
-      }
-    });
-  </script>
+  <script src="/scripts/language-popup.js" defer></script>
 </head>
 
 <body>

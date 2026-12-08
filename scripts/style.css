@@ -704,61 +704,61 @@ html.mode-indicator-visible body {
 @font-face {
   font-display: swap;
   font-family: AdwaitaSans;
-  src: url(/fonts/AdwaitaSans-Regular.ttf);
+  src: url(/fonts/AdwaitaSans-Regular.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: AdwaitaMono;
-  src: url(/fonts/AdwaitaMono-Regular.ttf);
+  src: url(/fonts/AdwaitaMono-Regular.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: GoogleSans;
-  src: url(/fonts/GoogleSansRounded-Medium.ttf)
+  src: url(/fonts/GoogleSansRounded-Medium.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: GoogleSans-Bold;
-  src: url(/fonts/GoogleSansRounded-Bold.ttf)
+  src: url(/fonts/GoogleSansRounded-Bold.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: SFPro;
-  src: url(/fonts/SFPro.otf);
+  src: url(/fonts/SFPro.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: SFPro-Bold;
-  src: url(/fonts/SFPro-Bold.otf);
+  src: url(/fonts/SFPro-Bold.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: Inter;
-  src: url(/fonts/Inter.ttf);
+  src: url(/fonts/Inter.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: Inter-Bold;
-  src: url(/fonts/Inter-Bold.ttf);
+  src: url(/fonts/Inter-Bold.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: Plus-Jakarta;
-  src: url(/fonts/Plus-Jakarta.ttf);
+  src: url(/fonts/Plus-Jakarta.woff2) format("woff2");
 }
 
 @font-face {
   font-display: swap;
   font-family: Plus-Jakarta-Bold;
-  src: url(/fonts/Plus-Jakarta-Bold.ttf);
+  src: url(/fonts/Plus-Jakarta-Bold.woff2) format("woff2");
 }
 
 @font-face {
@@ -821,14 +821,13 @@ body::before {
   right: -50px;
   bottom: -50px;
   left: -50px;
-  background-image: var(--wallpaper-image, url(/images/background.jpg));
+  background-image: var(--wallpaper-image);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   filter: var(--wallpaper-blur, none);
   transform: scale(1.1);
   transform-origin: center center;
-  will-change: filter, transform, opacity;
   z-index: -1;
   pointer-events: none;
   transition: opacity 0.32s ease, filter 0.32s ease, transform 0.32s ease;
@@ -976,6 +975,10 @@ html.gradient-static body::before {
 .card-bg #welcome {
   margin: 0;
   line-height: 1.3;
+}
+
+#welcome {
+  min-height: 1.3em;
 }
 
 .status-badges {
@@ -2047,6 +2050,12 @@ html.topbar-transitioning .minimize-btn {
   opacity: 1 !important;
 }
 
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .minimize-btn {
+    display: none;
+  }
+}
+
 .topnav a {
   color: #fff;
   text-align: center;
@@ -2117,24 +2126,6 @@ html.topbar-transitioning .minimize-btn {
     align-items: center;
   }
 
-  .topbar-left .minimize-btn,
-  .topbar-right .minimize-btn {
-    width: 0;
-    max-width: 0;
-    height: 28px;
-    max-height: 28px;
-    transform: translateX(-8px) scale(0.7) rotate(-12deg) perspective(1px);
-  }
-
-  .topbar-left .topnav:hover .minimize-btn,
-  .topbar-left .topnav:focus-within .minimize-btn,
-  .topbar-right .topnav:hover .minimize-btn,
-  .topbar-right .topnav:focus-within .minimize-btn {
-    width: 28px;
-    max-width: 28px;
-    transform: translateX(0) scale(1) rotate(0deg) perspective(1px);
-  }
-
   .main {
     max-width: calc(100% - 10px);
   }
@@ -2147,13 +2138,6 @@ html.topbar-transitioning .minimize-btn {
     color: #fff;
     margin: 0;
     line-height: 1;
-  }
-
-  .minimize-btn {
-    display: flex !important;
-    height: 28px;
-    min-height: 28px;
-    box-sizing: border-box;
   }
 
   .social-title {
@@ -2198,6 +2182,11 @@ html.topbar-transitioning .minimize-btn {
 .main>* {
   margin: 0;
   animation: page-enter 0.3s var(--ease-out) 0.02s both;
+}
+
+.home-main > h1,
+.home-main > .home-categories {
+  animation: none;
 }
 
 .main > *:nth-child(2) {
@@ -2744,7 +2733,6 @@ html.blur-disabled .popup-empty {
   padding: 18px;
   border-radius: 10px;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  will-change: transform, box-shadow, border-color;
   min-height: 0;
   justify-content: center;
 }

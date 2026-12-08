@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://jpedrothejo.github.io/">
   <meta property="og:image" content="https://jpedrothejo.github.io/images/site%20icon.ico">
   <link href="./scripts/style.css" rel="stylesheet" type="text/css" media="all">
-  <link rel="icon" href="./images/site%20icon.ico">
+  <link rel="icon" href="/images/favicon.png">
   <script src="./scripts/settings.js"></script>
-  <script src="./scripts/language-popup.js"></script>
+  <script src="./scripts/language-popup.js" defer></script>
   <script src="./scripts/status-badges.js" defer></script>
   <script src="./scripts/social-widgets.js" defer></script>
-  <script src="https://unpkg.com/typeit@8.7.1/dist/index.umd.js" defer></script>
+  <script src="/scripts/welcome.js" defer></script>
 </head>
 
 <body>
@@ -32,12 +32,12 @@
   <div class="main home-main">
     <h1>jpedro's Website</h1>
     <div class="home-categories">
-    <section class="card-bg home-category home-profile" data-widget="profile">
+    <section class="card-bg home-category home-profile" data-widget="profile" data-widget-size="big" data-widget-direction="vertical">
     <div class="profile-layout">
       <div class="profile-avatar">
-        <img src="images/profile pic.png" width="225" height="225" fetchpriority="high" decoding="async" alt="Profile picture">
+        <img src="/images/profile-avatar.webp" width="512" height="512" fetchpriority="high" decoding="async" alt="Profile picture">
       </div>
-      <div class="profile-copy">
+      <div class="profile-copy" data-widget-direction="vertical">
         <div class="pfp-name">
           <h3>jpedro // jpedrothejo // john</h3>
           <p class="local-time">
@@ -46,36 +46,13 @@
           </p>
         </div>
         <div class="card-bg profile-typeit">
-          <p id="welcome"></p>
-          <script>
-            window.addEventListener("DOMContentLoaded", () => {
-              const messages = [
-                "''You're not a good person. You know that, Right?''",
-                "welcome to my website!",
-                "check my socials below!",
-                "open the J7 Prime popup 7 times",
-                "hi",
-                "grab flashing tools at the <a href='/tools.html'>tools page</a>!",
-                "click my pfp 7 times",
-              ];
-              const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-              if (!window.TypeIt) {
-                document.getElementById("welcome").innerHTML = randomMessage;
-                return;
-              }
-              new TypeIt("#welcome", {
-                strings: [randomMessage],
-                speed: 35,
-                waitUntilVisible: true,
-              }).go();
-            });
-          </script>
+          <p id="welcome">welcome to my website!</p>
         </div>
       </div>
     </div>
     </section>
 
-      <section class="card-bg home-category home-about" data-widget="about">
+      <section class="card-bg home-category home-about" data-widget="about" data-widget-size="big" data-widget-direction="vertical">
         <h2>About Me</h2>
         <ul>
           <li>I'm Brazillian</li>
@@ -86,26 +63,26 @@
         </ul>
       </section>
 
-      <section class="card-bg home-category home-socials" data-widget="socials">
+      <section class="card-bg home-category home-socials" data-widget="socials" data-widget-size="small" data-widget-direction="vertical">
         <h2 class="social-title">My Socials</h2>
-        <div class="home-social-links"><a href="#" class="social-item" data-social-links='[{"url":"https://www.youtube.com/@jpedrothejo","label":"Main Channel"},{"url":"https://www.youtube.com/@jpedrothevlogs","label":"Alt. Channel"},{"url":"https://www.youtube.com/@jpedrothegames","label":"Gaming Channel"}]'><img src="icons/youtube.png" class="icon-img"><span
+        <div class="home-social-links"><a href="#" class="social-item" aria-label="YouTube" data-social-links='[{"url":"https://www.youtube.com/@jpedrothejo","label":"Main Channel"},{"url":"https://www.youtube.com/@jpedrothevlogs","label":"Alt. Channel"},{"url":"https://www.youtube.com/@jpedrothegames","label":"Gaming Channel"}]'><img src="/icons/youtube-small.webp" width="32" height="32" decoding="async" alt="" class="icon-img"><span
           class="social-label">YouTube</span></a>
-        <a href="#" class="social-item" data-social-links='[{"url":"https://www.tiktok.com/@jpedrothejo","label":"Main Account"},{"url":"https://www.tiktok.com/@pa1qxxx","label":"Alt Account"}]'><img src="icons/tiktok.webp"
+        <a href="#" class="social-item" aria-label="TikTok" data-social-links='[{"url":"https://www.tiktok.com/@jpedrothejo","label":"Main Account"},{"url":"https://www.tiktok.com/@pa1qxxx","label":"Alt Account"}]'><img src="/icons/tiktok-small.webp" width="32" height="32" decoding="async" alt=""
           class="icon-img"><span class="social-label">TikTok</span></a>
-        <a href="https://github.com/jpedrothejo" class="social-item"><img src="icons/github.jpeg" class="icon-img"><span
+        <a href="https://github.com/jpedrothejo" class="social-item" aria-label="GitHub"><img src="/icons/github-small.webp" width="32" height="32" decoding="async" alt="" class="icon-img"><span
           class="social-label">GitHub</span></a>
-        <a href="https://x.com/jpedrothejo" class="social-item"><img src="icons/twitter.png" class="icon-img"><span
+        <a href="https://x.com/jpedrothejo" class="social-item" aria-label="Twitter"><img src="/icons/twitter-small.webp" width="32" height="32" decoding="async" alt="" class="icon-img"><span
           class="social-label">Twitter</span></a>
-        <a href="#" class="social-item" data-social-links='[{"url":"https://www.roblox.com/users/2725283118/profile","label":"Main Account","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-FD76642C2BE5B3EF179D461F2DCE4A68-Png/150/150/Avatar/Png/noFilter"},{"url":"https://www.roblox.com/users/7576236611/profile","label":"Alt 1","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-37889451413A3A2B3075FEF42E0B9484-Png/150/150/Avatar/Png/noFilter"},{"url":"https://www.roblox.com/users/11304318429/profile","label":"Alt 2","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-B78113BCFD71885FFA1BC802F2D438AB-Png/150/150/Avatar/Png/noFilter"}]'><img src="icons/roblox.png"
+        <a href="#" class="social-item" aria-label="Roblox" data-social-links='[{"url":"https://www.roblox.com/users/2725283118/profile","label":"Main Account","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-FD76642C2BE5B3EF179D461F2DCE4A68-Png/150/150/Avatar/Png/noFilter"},{"url":"https://www.roblox.com/users/7576236611/profile","label":"Alt 1","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-37889451413A3A2B3075FEF42E0B9484-Png/150/150/Avatar/Png/noFilter"},{"url":"https://www.roblox.com/users/11304318429/profile","label":"Alt 2","avatar":"https://tr.rbxcdn.com/30DAY-Avatar-B78113BCFD71885FFA1BC802F2D438AB-Png/150/150/Avatar/Png/noFilter"}]'><img src="/icons/roblox-small.webp" width="32" height="32" decoding="async" alt=""
           class="icon-img"><span class="social-label">Roblox</span></a>
-        <a href="#" class="social-item" data-server-invite="https://discord.gg/vK8PEz2gEk" data-widget-api="https://discord.com/api/guilds/1398462154906013778/widget.json" data-server-icon="/images/discord-server-icon.png" data-server-description="" data-social-links='[{"url":"https://discord.com/users/944684533108854854","label":"Main","avatar":"https://cdn.discordapp.com/avatars/944684533108854854/10d8da99d3daca92cfd5c73a18363f36.webp?size=1024"},{"url":"https://discord.com/users/1076145924474146959","label":"Alt","avatar":"https://cdn.discordapp.com/avatars/1076145924474146959/8357c11763b1f67cd716045681890d23.webp?size=1024"}]'><img src="icons/discord.png"
+        <a href="#" class="social-item" aria-label="Discord" data-server-invite="https://discord.gg/vK8PEz2gEk" data-widget-api="https://discord.com/api/guilds/1398462154906013778/widget.json" data-server-icon="/images/discord-server-icon.webp" data-server-description="" data-social-links='[{"url":"https://discord.com/users/944684533108854854","label":"Main","avatar":"https://cdn.discordapp.com/avatars/944684533108854854/10d8da99d3daca92cfd5c73a18363f36.webp?size=128"},{"url":"https://discord.com/users/1076145924474146959","label":"Alt","avatar":"https://cdn.discordapp.com/avatars/1076145924474146959/8357c11763b1f67cd716045681890d23.webp?size=128"}]'><img src="/icons/discord-small.webp" width="32" height="32" decoding="async" alt=""
           class="icon-img"><span class="social-label">Discord</span></a>
-        <a href="https://bsky.app/profile/jpedrothejohn.bsky.social" class="social-item"><img src="icons/bsky.png"
+        <a href="https://bsky.app/profile/jpedrothejohn.bsky.social" class="social-item" aria-label="Bluesky"><img src="/icons/bsky-small.webp" width="32" height="32" decoding="async" alt=""
           class="icon-img bsky-icon"><span class="social-label">Bluesky</span></a>
         </div>
       </section>
 
-      <section class="card-bg home-category home-status" data-widget="status">
+      <section class="card-bg home-category home-status" data-widget="status" data-widget-size="small" data-widget-direction="vertical">
         <h2>Status</h2>
         <div class="status-badges" data-presence-badges>
           <span class="status-badge" data-badge="presence" data-status="loading">

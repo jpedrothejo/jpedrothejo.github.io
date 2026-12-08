@@ -527,15 +527,37 @@ function hashString(value) {
   return `${hash.toString(36)}-${value.length}`;
 }
 
+// Keep the stored wallpaper names and accents from the original images.
+const builtInWallpapers = new Map([
+  ['Metro.jpg', { file: 'Metro.webp', accent: '#6d92c5' }],
+  ['background.jpg', { file: 'background.webp', accent: '#7198c1' }],
+  ['setup.jpg', { file: 'setup.webp', accent: '#0f25bd' }],
+  ['water.jpg', { file: 'water.webp', accent: '#0f69bd' }],
+  ['Flowers.jpg', { file: 'Flowers.webp', accent: '#4294f0' }]
+]);
+
+function getWallpaper(savedWallpaper = localStorage.getItem('wallpaper') || 'Metro.jpg') {
+  if (savedWallpaper !== 'custom') return { name: savedWallpaper };
+
+  const customImage = localStorage.getItem('customWallpaper') || '';
+  return /^data:image\/[^;]+;base64,/.test(customImage)
+    ? { name: 'custom', customImage }
+    : { name: 'Metro.jpg' };
+}
+
+function getWallpaperUrl(name) {
+  if (name === 'Metro.jpg' && window.matchMedia('(max-width: 767px) and (max-height: 900px)').matches) {
+    return '/images/Metro-small.webp';
+  }
+  return `/images/${builtInWallpapers.get(name)?.file || name}`;
+}
+
 function getWallpaperAccentSource() {
-  const saved = localStorage.getItem('wallpaper') || 'Metro.jpg';
-  const customWallpaper = localStorage.getItem('customWallpaper') || '';
-  const hasCustom = /^data:image\//.test(customWallpaper);
-  const wallpaper = saved === 'custom' && !hasCustom ? 'Metro.jpg' : saved;
-  if (wallpaper === 'gradient') return { key: 'gradient', gradient: true };
-  if (wallpaper === 'no-bg' || wallpaper === 'pattern') return { key: wallpaper, none: true };
-  if (wallpaper === 'custom') return { key: `custom:${hashString(customWallpaper)}`, src: customWallpaper };
-  return { key: wallpaper, src: `/images/${wallpaper}` };
+  const { name, customImage } = getWallpaper();
+  if (name === 'gradient') return { key: name, gradient: true };
+  if (name === 'no-bg' || name === 'pattern') return { key: name, none: true };
+  if (name === 'custom') return { key: `custom:${hashString(customImage)}`, src: customImage };
+  return { key: name, src: getWallpaperUrl(name) };
 }
 
 function getGradientAccentHex() {
@@ -602,6 +624,8 @@ function requestAutoAccent(source) {
 
 function getAutoAccentHex() {
   const source = getWallpaperAccentSource();
+  const builtIn = builtInWallpapers.get(source.key);
+  if (builtIn) return builtIn.accent;
   if (source.gradient) return getGradientAccentHex();
   if (source.none) return autoAccentFallback;
   const cached = readAutoAccentCache()[source.key];
@@ -1043,9 +1067,7 @@ function applyTheme() {
 
 function applyWallpaper(animate = false) {
   const savedWallpaper = localStorage.getItem('wallpaper') || 'Metro.jpg';
-  const customWallpaper = localStorage.getItem('customWallpaper') || '';
-  const hasCustomWallpaper = /^data:image\/[^;]+;base64,/.test(customWallpaper);
-  const wallpaper = savedWallpaper === 'custom' && !hasCustomWallpaper ? 'Metro.jpg' : savedWallpaper;
+  const { name: wallpaper, customImage } = getWallpaper(savedWallpaper);
   const root = document.documentElement;
   const customWallpaperSetting = document.getElementById('custom-wallpaper-setting');
   setRowDisplay(customWallpaperSetting, savedWallpaper === 'custom' && !isMaterialTheme());
@@ -1055,12 +1077,12 @@ function applyWallpaper(animate = false) {
     root.classList.toggle('pattern-wallpaper', wallpaper === 'pattern');
     if (wallpaper === 'gradient') {
       applyGradientSettings();
-    } else if (wallpaper === 'custom' && hasCustomWallpaper) {
-      root.style.setProperty('--wallpaper-image', `url("${customWallpaper}")`);
+    } else if (wallpaper === 'custom') {
+      root.style.setProperty('--wallpaper-image', `url("${customImage}")`);
     } else if (wallpaper === 'no-bg' || wallpaper === 'pattern') {
       root.style.setProperty('--wallpaper-image', 'none');
     } else {
-      root.style.setProperty('--wallpaper-image', `url(/images/${wallpaper})`);
+      root.style.setProperty('--wallpaper-image', `url(${getWallpaperUrl(wallpaper)})`);
     }
     toggleGradientSettings(wallpaper === 'gradient' && !isMaterialTheme());
   };
@@ -2453,24 +2475,35 @@ function updateModeIndicator() {
   document.documentElement.classList.toggle('mode-indicator-visible', !indicator.hidden);
 }
 
+let clockFormat;
+let clockFormatter;
+
 function updateLocalTime() {
   const clock = document.getElementById('current-time');
   if (!clock) return;
 
-  const timeOptions = { hour: 'numeric', minute: '2-digit' };
   const timeFormat = localStorage.getItem('timeFormat') || 'system';
-  if (timeFormat === '12') timeOptions.hour12 = true;
-  if (timeFormat === '24') timeOptions.hour12 = false;
-  const time = new Intl.DateTimeFormat(undefined, timeOptions).format(new Date());
-  clock.textContent = document.documentElement.lang === 'pt-BR'
+  if (timeFormat !== clockFormat) {
+    const options = { hour: 'numeric', minute: '2-digit' };
+    if (timeFormat === '12' || timeFormat === '24') options.hour12 = timeFormat === '12';
+    clockFormatter = new Intl.DateTimeFormat(undefined, options);
+    clockFormat = timeFormat;
+  }
+  const time = clockFormatter.format(new Date());
+  const label = document.documentElement.lang === 'pt-BR'
     ? `agora são ${time} para o jpedro rn`
     : `it is ${time} for jpedro rn`;
+  if (clock.textContent !== label) clock.textContent = label;
 }
 
 function initializeLocalTime() {
   if (!document.getElementById('current-time')) return;
-  updateLocalTime();
-  window.setInterval(updateLocalTime, 30000);
+  window.setInterval(() => {
+    if (!document.hidden) updateLocalTime();
+  }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateLocalTime();
+  });
 }
 
 let themeTransitionTimeout;
@@ -2558,7 +2591,7 @@ applyWallpaper();
 applyTopbarPosition();
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', applyAllSettings);
+  document.addEventListener('DOMContentLoaded', () => applyAllSettings(), { once: true });
   document.addEventListener('DOMContentLoaded', initializeCheckboxes);
   document.addEventListener('DOMContentLoaded', initializeHomeWidgetEditor);
   document.addEventListener('DOMContentLoaded', initializeBlurSettingsEditor);
@@ -2569,7 +2602,6 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeSelects);
   document.addEventListener('DOMContentLoaded', initializeInputs);
   document.addEventListener('DOMContentLoaded', setupMinimizeButton);
-  document.addEventListener('DOMContentLoaded', showLanguagePromptIfFirstTime);
   document.addEventListener('DOMContentLoaded', initializeLocalTime);
 } else {
   applyAllSettings();
@@ -2583,7 +2615,6 @@ if (document.readyState === 'loading') {
   initializeSelects();
   initializeInputs();
   setupMinimizeButton();
-  showLanguagePromptIfFirstTime();
   initializeLocalTime();
 }
 
@@ -2713,13 +2744,4 @@ function initializeInputs() {
       reader.readAsDataURL(file);
     });
   });
-}
-
-function showLanguagePromptIfFirstTime() {
-  if (localStorage.getItem('languagePromptShown') === '1') return;
-
-  if (typeof window.showLanguagePopup === 'function') {
-    window.showLanguagePopup({ firstTime: true });
-    return;
-  }
 }
