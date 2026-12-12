@@ -3,13 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const portuguese = document.documentElement.lang === 'pt-BR';
   const messages = portuguese
     ? [
-      'você não é uma boa pessoa. você sabe disso, né?',
       'bem-vindo ao meu site!',
       'dá uma olhada nas minhas redes sociais abaixo!',
       'abra o popup do j7 prime 7 vezes',
       'oi',
       'baixe ferramentas de flash na <a href="/br/tools.html">página de ferramentas</a>!',
-      'clique na minha foto de perfil 7 vezes'
     ]
     : [
       "''you're not a good person. you know that, right?''",
@@ -18,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'open the j7 prime popup 7 times',
       'hi',
       'grab flashing tools at the <a href="/tools.html">tools page</a>!',
-      'click my pfp 7 times'
     ];
   const message = messages[Math.floor(Math.random() * messages.length)];
   if (prefersReducedMotion() || typeof IntersectionObserver !== 'function') {
