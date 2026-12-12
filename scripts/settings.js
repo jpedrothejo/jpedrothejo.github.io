@@ -79,7 +79,7 @@ function applyBlur() {
   document.documentElement.style.setProperty('--main-blur', `${blurEnabled ? mainBlur : 0}px`);
   document.documentElement.style.setProperty('--main-saturation', blurEnabled ? '180%' : '100%');
 
-  document.querySelectorAll('.topnav, .social-bg, .popup-overlay, .popup-empty')
+  document.querySelectorAll('.social-bg, .popup-overlay, .popup-empty')
     .forEach(el => {
       el.style.backdropFilter = blurValue;
       el.style.webkitBackdropFilter = blurValue;
@@ -319,15 +319,15 @@ function showExperimentalUnlockDialog() {
   overlay.className = 'experimental-unlock-overlay';
   overlay.innerHTML = `
     <form class="experimental-unlock-dialog" role="dialog" aria-modal="true" aria-labelledby="experimental-unlock-title">
-      <h2 id="experimental-unlock-title">${portuguese ? 'Ativar modo experimental?' : 'Enable Experimental Mode?'}</h2>
-      <p>${portuguese ? 'Tem certeza de que deseja ativar os recursos experimentais?' : 'Are you sure you want to enable Experimental Mode?'}</p>
-      <label for="experimental-unlock-password">${portuguese ? 'Senha' : 'Password'}</label>
+      <h2 id="experimental-unlock-title">${portuguese ? 'ativar modo experimental?' : 'enable experimental mode?'}</h2>
+      <p>${portuguese ? 'tem certeza de que deseja ativar os recursos experimentais?' : 'are you sure you want to enable experimental mode?'}</p>
+      <label for="experimental-unlock-password">${portuguese ? 'senha' : 'password'}</label>
       <input id="experimental-unlock-password" type="password" autocomplete="off" required>
-      <small>${portuguese ? 'Dica: primeiro nome online na página inicial' : 'Hint: first online name on home page'}</small>
+      <small>${portuguese ? 'dica: primeiro nome online na página inicial' : 'hint: first online name on home page'}</small>
       <p class="experimental-unlock-error" aria-live="polite"></p>
       <div class="experimental-unlock-actions">
-        <button type="button" class="custom-file-button" data-cancel-unlock>${portuguese ? 'Cancelar' : 'Cancel'}</button>
-        <button type="submit" class="custom-file-button">${portuguese ? 'Ativar' : 'Enable'}</button>
+        <button type="button" class="custom-file-button" data-cancel-unlock>${portuguese ? 'cancelar' : 'cancel'}</button>
+        <button type="submit" class="custom-file-button">${portuguese ? 'ativar' : 'enable'}</button>
       </div>
     </form>
   `;
@@ -356,7 +356,7 @@ function showExperimentalUnlockDialog() {
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (passwordInput.value !== 'jpedro') {
-      error.textContent = portuguese ? 'Senha incorreta.' : 'Incorrect password.';
+      error.textContent = portuguese ? 'senha incorreta.' : 'incorrect password.';
       passwordInput.select();
       return;
     }
@@ -372,7 +372,7 @@ function showExperimentalUnlockDialog() {
     setExperimentalSettingsVisibility(true);
     applyAllSettings();
     close();
-    showExperimentalUnlockToast(portuguese ? 'Modo experimental ativado!' : 'Experimental Mode enabled!');
+    showExperimentalUnlockToast(portuguese ? 'modo experimental ativado!' : 'experimental mode enabled!');
   });
 
   passwordInput.focus();
@@ -396,8 +396,8 @@ function setupJ7PrimePopupUnlock() {
     if (popupOpens < 7) {
       const remaining = 7 - popupOpens;
       showExperimentalUnlockToast(portuguese
-        ? `Faltam ${remaining} popups para ativar o modo experimental.`
-        : `${remaining} more popup opens to enable Experimental Mode.`);
+        ? `faltam ${remaining} popups para ativar o modo experimental.`
+        : `${remaining} more popup opens to enable experimental mode.`);
       return;
     }
 
@@ -425,7 +425,8 @@ function getLuckyNumber() {
 }
 
 function applyLuckyNumber() {
-  toggleClass('luckyNumberEnabled', 'hide-lucky-number', true);
+  const enabled = isEnabled('luckyNumberEnabled', false);
+  document.documentElement.classList.toggle('hide-lucky-number', !enabled);
   if (!document.body) return;
 
   let badge = document.querySelector('.lucky-number');
@@ -437,12 +438,12 @@ function applyLuckyNumber() {
   }
 
   const portuguese = getPreferredLanguage() === 'pt-br';
-  const label = portuguese ? 'Número da Sorte' : 'Lucky Number';
+  const label = portuguese ? 'número da sorte' : 'lucky number';
   const value = String(getLuckyNumber());
   badge.querySelector('.lucky-number-label').textContent = `${label}: `;
   badge.querySelector('.lucky-number-value').textContent = value;
   badge.setAttribute('aria-label', `${label}: ${value}`);
-  badge.setAttribute('aria-hidden', String(!isEnabled('luckyNumberEnabled', true)));
+  badge.setAttribute('aria-hidden', String(!enabled));
 }
 
 function applyFigcaptionVisibility() {
@@ -650,8 +651,11 @@ function applyAccentColor() {
   let accent = localStorage.getItem('accentColor') || 'auto';
   if (accent === 'auto' && isMaterialThemeSelected()) accent = 'nord';
   const root = document.documentElement;
+  const holidayTheme = root.matches('.holiday-christmas, .holiday-halloween');
+  const accentSetting = document.querySelector('[data-setting-key="accentColor"]')?.closest('.setting-item');
+  if (accentSetting) accentSetting.hidden = holidayTheme;
   const customAccentSetting = document.getElementById('custom-accent-setting');
-  setRowDisplay(customAccentSetting, accent === 'custom');
+  setRowDisplay(customAccentSetting, !holidayTheme && accent === 'custom', { instant: holidayTheme });
 
   root.classList.remove('accent-navy', 'accent-nord', 'accent-custom');
   const customColor = localStorage.getItem('customAccentColor') || '#5d94c2';
@@ -986,30 +990,33 @@ function markCurrentNavLink() {
     });
   });
 
-  const storageKey = 'navHighlightTransition';
+  const storageKey = 'navHighlightBounds';
   const transitionValue = sessionStorage.getItem(storageKey);
   if (transitionValue) {
     sessionStorage.removeItem(storageKey);
     const transition = JSON.parse(transitionValue);
     const destination = normalize(transition.destination);
-    if (destination === current && transition.source !== current) {
+    if (destination === current && transition.source !== current && !prefersReducedMotion()) {
       navs.forEach(nav => {
-      const activeLink = nav.querySelector('a.active');
+        const activeLink = nav.querySelector('a.active');
         if (!activeLink) return;
-        const navBounds = nav.getBoundingClientRect();
         const linkBounds = activeLink.getBoundingClientRect();
-        activeLink.style.setProperty('--nav-highlight-x', `${transition.x - (linkBounds.left - navBounds.left)}px`);
-        activeLink.style.setProperty('--nav-highlight-y', `${transition.y - (linkBounds.top - navBounds.top)}px`);
+        if (!linkBounds.width || !linkBounds.height) return;
+        activeLink.style.setProperty('--nav-highlight-x', `${transition.left - linkBounds.left}px`);
+        activeLink.style.setProperty('--nav-highlight-y', `${transition.top - linkBounds.top}px`);
         activeLink.style.setProperty('--nav-highlight-scale-x', `${transition.width / linkBounds.width}`);
         activeLink.style.setProperty('--nav-highlight-scale-y', `${transition.height / linkBounds.height}`);
         activeLink.classList.add('nav-highlight-entering');
-        activeLink.addEventListener('animationend', () => {
+        function clearHighlight(event) {
+          if (event.animationName !== 'nav-highlight-slide-in') return;
           activeLink.classList.remove('nav-highlight-entering');
           activeLink.style.removeProperty('--nav-highlight-x');
           activeLink.style.removeProperty('--nav-highlight-y');
           activeLink.style.removeProperty('--nav-highlight-scale-x');
           activeLink.style.removeProperty('--nav-highlight-scale-y');
-        }, { once: true });
+          activeLink.removeEventListener('animationend', clearHighlight);
+        }
+        activeLink.addEventListener('animationend', clearHighlight);
       });
     }
   }
@@ -1019,18 +1026,18 @@ function markCurrentNavLink() {
     nav.dataset.highlightTransitionReady = 'true';
     nav.addEventListener('click', event => {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-      const activeLink = nav.querySelector('.topnav a.active');
+      const activeLink = nav.querySelector('a.active');
       if (!link || link.classList.contains('minimize-btn') || !activeLink
-        || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        || prefersReducedMotion()) return;
       const targetUrl = new URL(link.getAttribute('href'), window.location.href);
       if (targetUrl.origin !== window.location.origin || normalize(targetUrl.pathname) === current) return;
-      const navBounds = nav.getBoundingClientRect();
       const activeBounds = activeLink.getBoundingClientRect();
-      sessionStorage.setItem('navHighlightTransition', JSON.stringify({
+      sessionStorage.setItem(storageKey, JSON.stringify({
         source: current,
         destination: normalize(targetUrl.pathname),
-        x: activeBounds.left - navBounds.left,
-        y: activeBounds.top - navBounds.top,
+        left: activeBounds.left,
+        top: activeBounds.top,
         width: activeBounds.width,
         height: activeBounds.height
       }));
@@ -1061,6 +1068,11 @@ function applyTheme() {
   root.classList.toggle('theme-material', materialMode !== null);
   root.classList.toggle('material-dark', materialMode === 'dark');
   root.classList.toggle('material-light', materialMode === 'light');
+
+  const avatar = document.querySelector('.profile-avatar > img');
+  const avatarSrc = activeTheme === 'christmas' ? '/images/profile-avatar-christmas.webp' : '/images/profile-avatar.webp';
+  if (avatar && avatar.getAttribute('src') !== avatarSrc) avatar.src = avatarSrc;
+
   applyMaterialPalette(materialMode);
   updateHalloweenBatOverlay(activeTheme);
 }
@@ -1372,26 +1384,26 @@ function openHomeWidgetEditor() {
     return (layout[first]?.order ?? 0) - (layout[second]?.order ?? 0);
   });
   const widgetNames = {
-    profile: portuguese ? 'Perfil' : 'Profile',
-    about: portuguese ? 'Sobre mim' : 'About Me',
-    socials: portuguese ? 'Minhas redes' : 'My Socials',
-    status: 'Status'
+    profile: portuguese ? 'perfil' : 'profile',
+    about: portuguese ? 'sobre mim' : 'about me',
+    socials: portuguese ? 'minhas redes' : 'my socials',
+    status: 'status'
   };
   const profileWidgetNames = {
-    name: portuguese ? 'Nome e horário' : 'Username and time',
-    typeit: portuguese ? 'Mensagem TypeIt' : 'TypeIt message'
+    name: portuguese ? 'nome e horário' : 'username and time',
+    typeit: portuguese ? 'mensagem typeit' : 'typeit message'
   };
   const profileContentLabels = {
-    username: portuguese ? 'Nome de usuário' : 'Username',
-    time: portuguese ? 'Horário' : 'Time',
-    typeit: 'TypeIt'
+    username: portuguese ? 'nome de usuário' : 'username',
+    time: portuguese ? 'horário' : 'time',
+    typeit: 'typeit'
   };
-  const closeLabel = document.documentElement.lang === 'pt-BR' ? 'Fechar' : 'Close';
-  const widgetsSectionLabel = 'Widgets';
-  const scaleControlLabel = portuguese ? 'Tamanho do widget' : 'Widget size';
-  const sizeLabels = portuguese ? { small: 'Pequeno', big: 'Grande' } : { small: 'Small', big: 'Big' };
-  const profileDirectionLabel = portuguese ? 'Disposição' : 'Arrangement';
-  const profileSectionLabel = portuguese ? 'Ordem do conteúdo do perfil' : 'Profile content order';
+  const closeLabel = document.documentElement.lang === 'pt-BR' ? 'fechar' : 'close';
+  const widgetsSectionLabel = 'widgets';
+  const scaleControlLabel = portuguese ? 'tamanho do widget' : 'widget size';
+  const sizeLabels = portuguese ? { small: 'pequeno', big: 'grande' } : { small: 'small', big: 'big' };
+  const profileDirectionLabel = portuguese ? 'disposição' : 'arrangement';
+  const profileSectionLabel = portuguese ? 'ordem do conteúdo do perfil' : 'profile content order';
   let profileOrder = [...layout.profile.contentOrder];
   const profileContentEnabled = { ...layout.profile.contentEnabled };
   let selectedWidget = widgetOrder.find(key => layout[key]?.enabled) || null;
@@ -1413,8 +1425,8 @@ function openHomeWidgetEditor() {
           <span>${widgetNames[key]}</span>
         </div>
         <div class="widget-layout-actions">
-          <button type="button" data-move="up" data-widget="${key}" aria-label="Move ${widgetNames[key]} up">↑</button>
-          <button type="button" data-move="down" data-widget="${key}" aria-label="Move ${widgetNames[key]} down">↓</button>
+          <button type="button" data-move="up" data-widget="${key}" aria-label="move ${widgetNames[key]} up">↑</button>
+          <button type="button" data-move="down" data-widget="${key}" aria-label="move ${widgetNames[key]} down">↓</button>
         </div>
       </div>
     `;
@@ -1434,22 +1446,22 @@ function openHomeWidgetEditor() {
           <div class="widget-layout-profile-toggles">${toggles}</div>
         </div>
         <div class="widget-layout-actions">
-          <button type="button" data-profile-move="up" data-profile-widget="${key}" aria-label="Move ${profileWidgetNames[key]} up">↑</button>
-          <button type="button" data-profile-move="down" data-profile-widget="${key}" aria-label="Move ${profileWidgetNames[key]} down">↓</button>
+          <button type="button" data-profile-move="up" data-profile-widget="${key}" aria-label="move ${profileWidgetNames[key]} up">↑</button>
+          <button type="button" data-profile-move="down" data-profile-widget="${key}" aria-label="move ${profileWidgetNames[key]} down">↓</button>
         </div>
       </div>
     `;
   }).join('');
 
   overlay.innerHTML = `
-    <div class="widget-layout-popup" role="dialog" aria-modal="true" aria-label="Customize home widgets">
+    <div class="widget-layout-popup" role="dialog" aria-modal="true" aria-label="customize home widgets">
       <div class="widget-layout-content">
         <div class="widget-layout-header">
-          <h3>Customize Home Widgets</h3>
+          <h3>customize home widgets</h3>
           <button type="button" class="device-modal-close" data-close-widget-layout aria-label="${closeLabel}">×</button>
         </div>
         <div class="widget-layout-preview">
-          <div class="widget-layout-preview-empty" hidden>No widgets enabled</div>
+          <div class="widget-layout-preview-empty" hidden>no widgets enabled</div>
         </div>
         <div class="widget-layout-scale" hidden>
           <span class="widget-layout-control-label">${scaleControlLabel}</span>
@@ -1461,8 +1473,8 @@ function openHomeWidgetEditor() {
         <div class="widget-layout-direction" id="widget-arrangement-control">
           <span class="widget-layout-control-label" data-widget-direction-label>${profileDirectionLabel}</span>
           <div class="widget-layout-scale-options" role="group" aria-label="${profileDirectionLabel}">
-            <button type="button" class="widget-layout-scale-choice" data-widget-direction="horizontal" aria-pressed="${widgetDirections[selectedWidget] === 'horizontal'}">Horizontal</button>
-            <button type="button" class="widget-layout-scale-choice" data-widget-direction="vertical" aria-pressed="${widgetDirections[selectedWidget] === 'vertical'}">Vertical</button>
+            <button type="button" class="widget-layout-scale-choice" data-widget-direction="horizontal" aria-pressed="${widgetDirections[selectedWidget] === 'horizontal'}">horizontal</button>
+            <button type="button" class="widget-layout-scale-choice" data-widget-direction="vertical" aria-pressed="${widgetDirections[selectedWidget] === 'vertical'}">vertical</button>
           </div>
         </div>
         <div class="widget-layout-settings-grid">
@@ -1476,8 +1488,8 @@ function openHomeWidgetEditor() {
           </section>
         </div>
         <div class="widget-layout-footer">
-          <button type="button" class="custom-file-button" data-close-widget-layout>Cancel</button>
-          <button type="button" class="custom-file-button" data-apply-widget-layout>Apply</button>
+          <button type="button" class="custom-file-button" data-close-widget-layout>cancel</button>
+          <button type="button" class="custom-file-button" data-apply-widget-layout>apply</button>
         </div>
       </div>
     </div>
@@ -1802,16 +1814,16 @@ function openBlurSettingsEditor() {
   const portuguese = document.documentElement.lang === 'pt-BR';
   const labels = portuguese
     ? {
-      title: 'Configurações de Desfoque', close: 'Fechar', cancel: 'Cancelar', apply: 'Aplicar',
-      preview: 'Pré-visualização', main: 'Desfoque da interface', mainLevel: 'Intensidade do desfoque principal',
-      wallpaper: 'Desfoque do papel de parede', wallpaperLevel: 'Intensidade do desfoque do papel de parede',
-      surface: 'Superfície principal', card: 'Cartão', background: 'Papel de parede'
+      title: 'configurações de desfoque', close: 'fechar', cancel: 'cancelar', apply: 'aplicar',
+      preview: 'pré-visualização', main: 'desfoque da interface', mainLevel: 'intensidade do desfoque principal',
+      wallpaper: 'desfoque do papel de parede', wallpaperLevel: 'intensidade do desfoque do papel de parede',
+      surface: 'superfície principal', card: 'cartão', background: 'papel de parede'
     }
     : {
-      title: 'Blur Settings', close: 'Close', cancel: 'Cancel', apply: 'Apply',
-      preview: 'Preview', main: 'Interface blur', mainLevel: 'Main blur level',
-      wallpaper: 'Wallpaper blur', wallpaperLevel: 'Wallpaper blur level',
-      surface: 'Main surface', card: 'Card', background: 'Wallpaper'
+      title: 'blur settings', close: 'close', cancel: 'cancel', apply: 'apply',
+      preview: 'preview', main: 'interface blur', mainLevel: 'main blur level',
+      wallpaper: 'wallpaper blur', wallpaperLevel: 'wallpaper blur level',
+      surface: 'main surface', card: 'card', background: 'wallpaper'
     };
   const draft = {
     blurEnabled: getSettingBooleanState('blurEnabled', true),
@@ -2104,10 +2116,10 @@ function openCustomColorPicker(trigger, key) {
 
   const portuguese = document.documentElement.lang.toLowerCase().startsWith('pt');
   const labels = portuguese
-    ? { title: 'Cor de acento personalizada', hue: 'Matiz', saturation: 'Saturação', lightness: 'Luminosidade', hex: 'Código hexadecimal', close: 'Fechar seletor', done: 'Concluído' }
-    : { title: 'Custom accent color', hue: 'Hue', saturation: 'Saturation', lightness: 'Lightness', hex: 'Hex color', close: 'Close color picker', done: 'Done' };
+    ? { title: 'cor de acento personalizada', hue: 'matiz', saturation: 'saturação', lightness: 'luminosidade', hex: 'código hexadecimal', close: 'fechar seletor', done: 'concluído' }
+    : { title: 'custom accent color', hue: 'hue', saturation: 'saturation', lightness: 'lightness', hex: 'hex color', close: 'close color picker', done: 'done' };
   const storedColor = localStorage.getItem(key) || '#5d94c2';
-  const initialColor = /^#[0-9a-f]{6}$/i.test(storedColor) ? storedColor : '#5d94c2';
+  const initialColor = /^#[0-9a-f]{6}$/i.test(storedColor) ? storedColor.toLowerCase() : '#5d94c2';
   const initialHsl = hexToHsl(initialColor);
   const overlay = document.createElement('div');
   overlay.className = 'custom-color-picker-overlay';
@@ -2121,7 +2133,7 @@ function openCustomColorPicker(trigger, key) {
       <div class="custom-color-picker-preview-row">
         <span class="custom-color-picker-preview" data-color-preview style="background-color: ${initialColor}"></span>
         <label class="custom-color-picker-hex-label">${labels.hex}
-          <input class="custom-color-picker-hex" data-color-hex type="text" value="${initialColor.toUpperCase()}" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${labels.hex}">
+          <input class="custom-color-picker-hex" data-color-hex type="text" value="${initialColor}" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${labels.hex}">
         </label>
       </div>
       <label class="custom-color-picker-channel">${labels.hue}
@@ -2152,9 +2164,9 @@ function openCustomColorPicker(trigger, key) {
   const applyColor = color => {
     const normalizedColor = color.toLowerCase();
     preview.style.backgroundColor = normalizedColor;
-    hexInput.value = normalizedColor.toUpperCase();
+    hexInput.value = normalizedColor;
     trigger.querySelector('.custom-color-swatch').style.backgroundColor = normalizedColor;
-    trigger.querySelector('.custom-color-value').textContent = normalizedColor.toUpperCase();
+    trigger.querySelector('.custom-color-value').textContent = normalizedColor;
     localStorage.setItem(key, normalizedColor);
     if (key === 'customAccentColor') {
       localStorage.setItem('accentColor', 'custom');
@@ -2252,9 +2264,9 @@ function initializeColorPickers() {
   document.querySelectorAll('.custom-color[data-setting-key]').forEach(button => {
     const key = button.dataset.settingKey;
     const savedValue = localStorage.getItem(key);
-    const color = /^#[0-9a-f]{6}$/i.test(savedValue || '') ? savedValue : '#5d94c2';
+    const color = /^#[0-9a-f]{6}$/i.test(savedValue || '') ? savedValue.toLowerCase() : '#5d94c2';
     button.querySelector('.custom-color-swatch').style.backgroundColor = color;
-    button.querySelector('.custom-color-value').textContent = color.toUpperCase();
+    button.querySelector('.custom-color-value').textContent = color;
     button.addEventListener('click', () => openCustomColorPicker(button, key));
   });
 }
@@ -2309,8 +2321,8 @@ const resetSettingKeyMap = {
 
 function collectResettableSettings() {
   const portuguese = document.documentElement.lang === 'pt-BR';
-  const on = portuguese ? 'Ligado' : 'On';
-  const off = portuguese ? 'Desligado' : 'Off';
+  const on = portuguese ? 'ligado' : 'on';
+  const off = portuguese ? 'desligado' : 'off';
   const groups = [];
   document.querySelectorAll('.settings-section').forEach(section => {
     if (getComputedStyle(section).display === 'none') return;
@@ -2349,12 +2361,12 @@ function openResetSettingsEditor() {
   const portuguese = document.documentElement.lang === 'pt-BR';
   const labels = portuguese
     ? {
-      title: 'Restaurar uma configuração padrão', hint: 'Escolha quais configurações voltam ao valor padrão.',
-      close: 'Fechar', cancel: 'Cancelar', selectAll: 'Selecionar tudo', clear: 'Limpar', apply: 'Restaurar'
+      title: 'restaurar uma configuração padrão', hint: 'escolha quais configurações voltam ao valor padrão.',
+      close: 'fechar', cancel: 'cancelar', selectAll: 'selecionar tudo', clear: 'limpar', apply: 'restaurar'
     }
     : {
-      title: 'Reset a setting to default', hint: 'Choose which settings go back to their default value.',
-      close: 'Close', cancel: 'Cancel', selectAll: 'Select all', clear: 'Clear', apply: 'Reset'
+      title: 'reset a setting to default', hint: 'choose which settings go back to their default value.',
+      close: 'close', cancel: 'cancel', selectAll: 'select all', clear: 'clear', apply: 'reset'
     };
   const escapeHtml = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const entries = [];
@@ -2469,7 +2481,7 @@ function updateModeIndicator() {
 
   const experimentalEnabled = isEnabled('experimentalFeaturesEnabled', false);
   const portuguese = document.documentElement.lang === 'pt-BR';
-  indicator.textContent = portuguese ? 'Modo Experimental' : 'Experimental Mode';
+  indicator.textContent = portuguese ? 'modo experimental' : 'experimental mode';
   indicator.hidden = !experimentalEnabled;
   indicator.classList.toggle('easter-egg-control', false);
   document.documentElement.classList.toggle('mode-indicator-visible', !indicator.hidden);
@@ -2489,10 +2501,20 @@ function updateLocalTime() {
     clockFormatter = new Intl.DateTimeFormat(undefined, options);
     clockFormat = timeFormat;
   }
-  const time = clockFormatter.format(new Date());
-  const label = document.documentElement.lang === 'pt-BR'
-    ? `agora são ${time} para o jpedro rn`
-    : `it is ${time} for jpedro rn`;
+  const now = new Date();
+  const portuguese = document.documentElement.lang === 'pt-BR';
+  let time = clockFormatter.format(now).toLowerCase();
+  if (portuguese && clockFormatter.resolvedOptions().hour12) {
+    const hourAndMinute = clockFormatter.formatToParts(now)
+      .filter(part => part.type !== 'dayPeriod')
+      .map(part => part.value)
+      .join('')
+      .trim();
+    time = `${hourAndMinute} ${now.getHours() < 12 ? 'da manhã' : 'da tarde'}`;
+  }
+  const label = portuguese
+    ? `agora são ${time} para a aurora rn`
+    : `it is ${time} for aurora rn`;
   if (clock.textContent !== label) clock.textContent = label;
 }
 
@@ -2510,20 +2532,16 @@ let themeTransitionTimeout;
 
 function applyThemeWithTransition() {
   const root = document.documentElement;
-  const reducedMotion = root.classList.contains('reduced-motion')
-    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reducedMotion && typeof document.startViewTransition === 'function') {
-    root.classList.add('theme-change-transition');
-    const transition = document.startViewTransition(() => applyAllSettings());
-    const clearTransitionClass = () => root.classList.remove('theme-change-transition');
-    transition.finished.then(clearTransitionClass, clearTransitionClass);
+  window.clearTimeout(themeTransitionTimeout);
+  if (prefersReducedMotion()) {
+    root.classList.remove('theme-transitioning');
+    applyAllSettings();
     return;
   }
 
   root.classList.add('theme-transitioning');
   void root.offsetWidth;
   applyAllSettings();
-  window.clearTimeout(themeTransitionTimeout);
   themeTransitionTimeout = window.setTimeout(() => {
     root.classList.remove('theme-transitioning');
   }, 500);
@@ -2567,8 +2585,8 @@ function applyAllSettings(animateTopbar = false, animateWallpaper = false) {
   applyBg();
   applyReducedAnimation();
   applyFont();
-  applyAccentColor();
   applyTheme();
+  applyAccentColor();
   applyMaterialSettingsVisibility();
   markCurrentNavLink();
   applySocialLabels();
@@ -2583,8 +2601,8 @@ function applyAllSettings(animateTopbar = false, animateWallpaper = false) {
 
 applyBg();
 applyFont();
-applyAccentColor();
 applyTheme();
+applyAccentColor();
 applySocialLabels();
 applyLuckyNumber();
 applyWallpaper();
@@ -2696,9 +2714,9 @@ function initializeInputs() {
     const saved = localStorage.getItem(key);
     if (saved) {
       if (saved.startsWith('data:')) {
-        if (filenameLabel) filenameLabel.textContent = key === 'customFontData' ? 'Custom font loaded' : 'Selected image';
+        if (filenameLabel) filenameLabel.textContent = key === 'customFontData' ? 'custom font loaded' : 'selected image';
       } else {
-        if (filenameLabel) filenameLabel.textContent = saved;
+        if (filenameLabel) filenameLabel.textContent = saved.toLowerCase();
       }
     }
 
@@ -2718,7 +2736,7 @@ function initializeInputs() {
             return;
           }
           if (error) error.hidden = true;
-          if (filenameLabel) filenameLabel.textContent = file.name;
+          if (filenameLabel) filenameLabel.textContent = file.name.toLowerCase();
           applyAllSettings();
         };
         reader.readAsDataURL(file);
@@ -2738,7 +2756,7 @@ function initializeInputs() {
           console.warn('Failed to store image in localStorage; using filename fallback', err);
           localStorage.setItem(key, file.name);
         }
-        if (filenameLabel) filenameLabel.textContent = file.name;
+        if (filenameLabel) filenameLabel.textContent = file.name.toLowerCase();
         applyAllSettings(false, true);
       };
       reader.readAsDataURL(file);

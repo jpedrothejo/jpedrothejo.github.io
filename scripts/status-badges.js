@@ -3,28 +3,28 @@
 
   const copy = {
     en: {
-      online: 'Online',
-      idle: 'Idle',
-      dnd: 'Do not disturb',
-      offline: 'Offline',
-      unavailable: 'Unavailable',
-      coding: 'Coding',
-      noCoding: 'Not coding',
-      playing: 'Playing',
-      notPlaying: 'Not playing',
-      loading: 'Loading'
+      online: 'online',
+      idle: 'idle',
+      dnd: 'dnd',
+      offline: 'offline',
+      unavailable: 'unavailable',
+      coding: 'coding',
+      noCoding: 'nothing rn',
+      playing: 'playing',
+      notPlaying: 'nothing rn',
+      loading: 'loading'
     },
     pt: {
-      online: 'Online',
-      idle: 'Ausente',
-      dnd: 'Não perturbe',
-      offline: 'Offline',
-      unavailable: 'Indisponível',
-      coding: 'Programando',
-      noCoding: 'Não está programando',
-      playing: 'Jogando',
-      notPlaying: 'Não está jogando',
-      loading: 'Carregando'
+      online: 'online',
+      idle: 'ausente',
+      dnd: 'não perturbe',
+      offline: 'offline',
+      unavailable: 'indisponível',
+      coding: 'programando',
+      noCoding: 'nada por enquanto',
+      playing: 'jogando',
+      notPlaying: 'nada por enquanto',
+      loading: 'carregando'
     }
   };
 
@@ -34,9 +34,9 @@
     badge.hidden = false;
     badge.dataset.status = status || 'active';
     badge.querySelector('.status-badge-label').textContent = label;
-    const valueElement = badge.querySelector('.status-badge-value');
-    valueElement.textContent = value;
-    if (valueElement.closest('a')) valueElement.closest('a').title = value;
+    const displayValue = String(value ?? '').toLowerCase();
+    badge.querySelector('.status-badge-value').textContent = displayValue;
+    if (badge.matches('a')) badge.title = displayValue;
   }
 
   function isCodingActivity(activity) {
@@ -56,7 +56,7 @@
       const status = ['online', 'idle', 'dnd', 'offline'].includes(presence.status)
         ? presence.status
         : 'offline';
-      updateBadge(root, 'presence', 'Discord', text[status], status);
+      updateBadge(root, 'presence', 'discord', text[status], status);
 
       const activities = Array.isArray(presence.activities) ? presence.activities : [];
       const coding = activities.find(isCodingActivity);
@@ -88,10 +88,10 @@
       if (spotifyBadge) spotifyBadge.hidden = !spotify;
       if (spotify) {
         const track = [spotify.details, spotify.state].filter(Boolean).join(' - ') || text.loading;
-        updateBadge(root, 'spotify', 'Spotify', track, 'active');
+        updateBadge(root, 'spotify', 'spotify', track, 'active');
       }
     } catch (error) {
-      updateBadge(root, 'presence', 'Discord', text.unavailable, 'unavailable');
+      updateBadge(root, 'presence', 'discord', text.unavailable, 'unavailable');
       updateBadge(root, 'coding', text.coding, text.unavailable, 'unavailable');
       updateBadge(root, 'playing', text.playing, text.unavailable, 'unavailable');
       console.warn('Could not load Discord presence badges', error);

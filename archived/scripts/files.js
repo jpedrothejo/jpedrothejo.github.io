@@ -15,7 +15,7 @@ async function loadFiles(path = '') {
     const data = await response.json();
 
     if (data.error) {
-      listElement.innerHTML = `<tr><td colspan="3" style="color:red; padding:10px 8px;">Error: ${data.error}</td></tr>`;
+      listElement.innerHTML = `<tr><td colspan="3" style="color:red; padding:10px 8px;">error: ${String(data.error).toLowerCase()}</td></tr>`;
       return;
     }
 
@@ -24,7 +24,7 @@ async function loadFiles(path = '') {
     if (currentPath !== '') {
       const parentPath = currentPath.substring(0, currentPath.lastIndexOf('/')).replace(/\/$/, '');
       const backRow = document.createElement('tr');
-      backRow.innerHTML = `<td colspan="3" style="padding:10px 8px">📁 <a href="#" onclick="loadFiles('${parentPath}'); return false;">.. (Go Back)</a></td>`;
+      backRow.innerHTML = `<td colspan="3" style="padding:10px 8px">📁 <a href="#" onclick="loadFiles('${parentPath}'); return false;">.. (go back)</a></td>`;
       listElement.appendChild(backRow);
     }
 
@@ -32,7 +32,7 @@ async function loadFiles(path = '') {
       const folderPath = currentPath ? `${currentPath}/${folder}` : folder;
       const row = document.createElement('tr');
       row.innerHTML = `
-        <td style="padding:10px 8px">📁 <a href="#" onclick="loadFiles('${folderPath}'); return false;"><strong>${folder}/</strong></a></td>
+        <td style="padding:10px 8px">📁 <a href="#" onclick="loadFiles('${folderPath}'); return false;"><strong>${folder.toLowerCase()}/</strong></a></td>
         <td style="padding:10px 8px"></td>
         <td style="padding:10px 8px"></td>
       `;
@@ -47,22 +47,22 @@ async function loadFiles(path = '') {
 
       const row = document.createElement('tr');
       row.innerHTML = `
-        <td style="padding:10px 8px">📄 <a href="${SERVER_URL}/download/${encodeURI(filePath)}" target="_blank">${filename}</a></td>
-        <td style="padding:10px 8px">${size}</td>
-        <td style="padding:10px 8px">${date}</td>
+        <td style="padding:10px 8px">📄 <a href="${SERVER_URL}/download/${encodeURI(filePath)}" target="_blank">${filename.toLowerCase()}</a></td>
+        <td style="padding:10px 8px">${String(size).toLowerCase()}</td>
+        <td style="padding:10px 8px">${String(date).toLowerCase()}</td>
       `;
       listElement.appendChild(row);
     });
 
     if (data.folders.length === 0 && data.files.length === 0) {
       const emptyRow = document.createElement('tr');
-      emptyRow.innerHTML = '<td colspan="3" style="padding:18px 8px;opacity:0.8">Nothing to display..</td>';
+      emptyRow.innerHTML = '<td colspan="3" style="padding:18px 8px;opacity:0.8">nothing to display..</td>';
       listElement.appendChild(emptyRow);
     }
 
   } catch (error) {
     console.error('Error fetching directory content:', error);
-    listElement.innerHTML = '<tr><td colspan="3" style="color:red; padding:10px 8px;">Failed to connect to the file server. As the description says, I can\'t use the file server because I don\'t have a domain.</td></tr>';
+    listElement.innerHTML = '<tr><td colspan="3" style="color:red; padding:10px 8px;">failed to connect to the file server. as the description says, i can\'t use the file server because i don\'t have a domain.</td></tr>';
   }
 }
 

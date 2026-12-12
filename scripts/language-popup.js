@@ -54,12 +54,12 @@
     modal.setAttribute('aria-labelledby', firstTime ? 'firstTimeLangTitle' : 'languageModalTitle');
 
     modal.innerHTML = `
-      <h2 id="${firstTime ? 'firstTimeLangTitle' : 'languageModalTitle'}">Choose your language // Escolha seu idioma</h2>
-      <p>${firstTime ? 'Pick your preferred language for the best experience.' : 'Pick your preferred language for the best experience.'}</p>
-      <p>${firstTime ? 'Escolha seu idioma preferido para a melhor experiência.' : 'Escolha seu idioma preferido para a melhor experiência.'}</p>
+      <h2 id="${firstTime ? 'firstTimeLangTitle' : 'languageModalTitle'}">choose your language // escolha seu idioma</h2>
+      <p>pick your preferred language for the best experience.</p>
+      <p>escolha seu idioma preferido para a melhor experiência.</p>
       <div class="language-modal-actions">
-        <button class="language-choice-btn" data-lang="en" type="button">English</button>
-        <button class="language-choice-btn" data-lang="pt-br" type="button">Português</button>
+        <button class="language-choice-btn" data-lang="en" type="button">english</button>
+        <button class="language-choice-btn" data-lang="pt-br" type="button">português</button>
       </div>
     `;
 

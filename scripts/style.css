@@ -889,18 +889,6 @@ html.gradient-static body::before {
   }
 }
 
-@keyframes nav-item-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes minimize-button-reveal {
   0% {
     width: 0;
@@ -1025,7 +1013,6 @@ html.gradient-static body::before {
   color: rgba(236, 239, 244, 0.68);
   font-size: 10px;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .status-badge-value {
@@ -1884,10 +1871,6 @@ html.font-bold-enabled .widget-layout-profile-toggle {
               border-radius 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.topnav > a:not(.minimize-btn) {
-  animation: nav-item-enter 0.3s var(--ease-out) both;
-}
-
 html.topbar-transitioning .topnav,
 html.topbar-transitioning .topnav a:not(.minimize-btn),
 html.topbar-transitioning .minimize-btn {
@@ -2499,11 +2482,6 @@ html.holiday-christmas::before {
   animation: christmas-lights 2.8s ease-in-out infinite alternate;
 }
 
-html.holiday-christmas .topnav {
-  background: rgba(9, 34, 28, 0.96) !important;
-  border-color: rgba(190, 232, 205, 0.3);
-}
-
 @keyframes halloween-fog {
   from {
     background-position: 0% 100%, 100% 85%, center, 0 0;
@@ -2563,6 +2541,11 @@ html.reduced-motion.holiday-christmas::before {
   -webkit-backdrop-filter: blur(var(--main-blur)) saturate(var(--main-saturation));
 }
 
+html:not(.blur-disabled) .topnav {
+  backdrop-filter: blur(var(--main-blur)) saturate(var(--main-saturation));
+  -webkit-backdrop-filter: blur(var(--main-blur)) saturate(var(--main-saturation));
+}
+
 .card-bg {
   background: color-mix(in srgb, var(--accent-color-primary) var(--card-opacity), transparent) !important;
 }
@@ -2593,6 +2576,11 @@ html.blur-disabled .topnav,
 html.blur-disabled .social-bg,
 html.blur-disabled .popup-empty {
   background: var(--accent-color-primary-opaque) !important;
+}
+
+html.holiday-christmas .topnav {
+  background: rgba(9, 34, 28, 0.22) !important;
+  border-color: rgba(190, 232, 205, 0.3);
 }
 
 .main {
@@ -3223,18 +3211,6 @@ html.theme-material .download-source-actions .tool-action {
 
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.topnav > a:nth-child(2):not(.minimize-btn) {
-  animation-delay: 0.03s;
-}
-
-.topnav > a:nth-child(3):not(.minimize-btn) {
-  animation-delay: 0.06s;
-}
-
-.topnav > a:nth-child(4):not(.minimize-btn) {
-  animation-delay: 0.09s;
 }
 
 @keyframes row-enter {
@@ -3981,54 +3957,13 @@ html.reduced-motion .lucky-number {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   html {
     scroll-behavior: smooth;
   }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.16s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.theme-change-transition::view-transition-old(root) {
-  animation: theme-view-fade-out 360ms ease both;
-}
-
-html.theme-change-transition::view-transition-new(root) {
-  animation: theme-view-fade-in 360ms ease both;
-}
-
-@keyframes theme-view-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes theme-view-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-.topnav {
-  view-transition-name: topnav;
-}
-
 .lucky-number {
-  view-transition-name: lucky-number;
   animation: lucky-number-enter 0.35s var(--ease-out) 0.1s backwards;
-}
-
-html.reduced-motion::view-transition-group(*),
-html.reduced-motion::view-transition-old(*),
-html.reduced-motion::view-transition-new(*) {
-  animation: none !important;
 }
 
 @keyframes lucky-number-enter {
@@ -4186,7 +4121,6 @@ html:not(.theme-material) .setting-item {
 
 html:not(.theme-material) .settings-section h3 {
   font-size: 1rem;
-  text-transform: none;
   letter-spacing: -0.01em;
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }

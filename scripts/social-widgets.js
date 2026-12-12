@@ -8,24 +8,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const isPortuguese = document.documentElement.lang.toLowerCase().startsWith('pt');
   const text = isPortuguese
     ? {
-        profilePicture: 'Foto de perfil',
-        profile: 'Perfil',
-        serverDescription: 'Nenhuma descrição foi definida para este servidor.',
-        loading: 'Carregando membros...',
+        profilePicture: 'foto de perfil',
+        profile: 'perfil',
+        serverDescription: 'nenhuma descrição foi definida para este servidor.',
+        loading: 'carregando membros...',
         online: 'online agora',
         more: count => `e mais ${count}`,
-        loadError: 'Não foi possível carregar os membros do servidor.',
-        invalidLink: 'Este link não está disponível.'
+        loadError: 'não foi possível carregar os membros do servidor.',
+        invalidLink: 'este link não está disponível.'
       }
     : {
-        profilePicture: 'Profile picture',
-        profile: 'Profile',
-        serverDescription: 'No description has been set for this server.',
-        loading: 'Loading members...',
+        profilePicture: 'profile picture',
+        profile: 'profile',
+        serverDescription: 'no description has been set for this server.',
+        loading: 'loading members...',
         online: 'online now',
         more: count => `and ${count} more`,
-        loadError: 'Could not load the server members.',
-        invalidLink: 'This link is unavailable.'
+        loadError: 'could not load the server members.',
+        invalidLink: 'this link is unavailable.'
       };
 
   let closeTimeout;
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (username) {
       const handle = document.createElement('span');
       handle.className = 'social-widget-username';
-      handle.textContent = username;
+      handle.textContent = username.toLowerCase();
       anchor.append(handle);
     }
 
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const avatar = makeAvatar(fallbackImage, fallbackImage, text.profilePicture);
     const heading = document.createElement('h3');
-    heading.textContent = isPortuguese ? 'Servidor do Discord' : 'Discord Server';
+    heading.textContent = isPortuguese ? 'servidor do discord' : 'discord server';
     const description = document.createElement('p');
     description.className = 'social-widget-description';
     description.textContent = text.loading;
@@ -196,10 +196,11 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new TypeError('The Discord widget response is missing its server ID or name.');
         }
 
-        avatar.alt = `${widget.name} ${text.profilePicture}`;
+        const serverName = widget.name.toLowerCase();
+        avatar.alt = `${serverName} ${text.profilePicture}`;
         setAvatar(avatar, makeServerAvatar(widget, item, fallbackImage), fallbackImage);
-        heading.textContent = widget.name;
-        description.textContent = widget.description || item.dataset.serverDescription || text.serverDescription;
+        heading.textContent = serverName;
+        description.textContent = (widget.description || item.dataset.serverDescription || text.serverDescription).toLowerCase();
 
         const onlineMembers = Array.isArray(widget.members) ? widget.members : [];
         const onlineCount = Number.isFinite(widget.presence_count) ? widget.presence_count : onlineMembers.length;
@@ -211,7 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
         onlineMembers.slice(0, 3).forEach(member => {
           const memberTag = document.createElement('span');
           memberTag.className = 'social-widget-member';
-          memberTag.title = member.username || '';
+          const username = (member.username || '').toLowerCase();
+          memberTag.title = username;
 
           const memberImage = document.createElement('img');
           let memberAvatar = fallbackImage;
@@ -230,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
           memberImage.loading = 'lazy';
 
           const memberName = document.createElement('span');
-          memberName.textContent = member.username || '';
+          memberName.textContent = username;
           memberTag.append(memberImage, memberName);
           members.append(memberTag);
         });
@@ -251,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const openModal = item => {
-    title.textContent = item.querySelector('.social-label')?.textContent || text.profile;
+    title.textContent = item.querySelector('.social-label')?.textContent.toLowerCase() || text.profile;
     body.replaceChildren();
 
     let links = [];

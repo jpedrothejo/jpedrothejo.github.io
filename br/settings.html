@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>jpedro's Website - Settings</title>
+  <title>jpedro's website - settings</title>
   <link href="/scripts/style.css" rel="stylesheet" type="text/css" media="all">
   <link rel="icon" href="/images/favicon.png" />
   <script src="/scripts/settings.js"></script>
@@ -27,20 +27,20 @@
 <body>
   <div class="topnav">
     <a href="/" data-full-label="🏠" data-minimized-label="🏠">🏠</a>
-    <a href="/devices.html" data-full-label="Dispositivos" data-minimized-label="📱">Dispositivos</a>
-    <a href="/tools.html" data-full-label="Ferramentas" data-minimized-label="🛠️">Ferramentas</a>
-    <a href="/settings.html" data-full-label="Config." data-minimized-label="⚙️">Config.</a>
-    <a class="minimize-btn" id="minimizeBtn" title="Minimize">−</a>
+    <a href="/devices.html" data-full-label="dispositivos" data-minimized-label="📱">dispositivos</a>
+    <a href="/tools.html" data-full-label="ferramentas" data-minimized-label="🛠️">ferramentas</a>
+    <a href="/settings.html" data-full-label="config." data-minimized-label="⚙️">config.</a>
+    <a class="minimize-btn" id="minimizeBtn" title="minimize">−</a>
   </div>
   <div class="center-wrap">
     <div class="main settings-main">
-      <h1>Configurações</h1>
+      <h1>configurações</h1>
         <div class="settings" style="text-align: left;">
           <div class="settings-section">
-            <h3>Visuais</h3>
+            <h3>visuais</h3>
 
             <div class="setting-item">
-              <span>Modo Escuro</span>
+              <span>modo escuro</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="darkModeEnabled" data-default-on="true">
                 <span class="slider"></span>
@@ -48,7 +48,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Mostrar Rótulos da Rede Social</span>
+              <span>mostrar rótulos da rede social</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="socialLabelsEnabled"
                   data-default-on="true">
@@ -57,7 +57,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Mostrar descrições</span>
+              <span>mostrar descrições</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="toolDescriptionsEnabled"
                   data-default-on="true">
@@ -66,7 +66,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Mostrar Figcaptions</span>
+              <span>mostrar figcaptions</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="showFigcaptions" data-default-on="true">
                 <span class="slider"></span>
@@ -74,15 +74,15 @@
             </div>
 
             <div class="setting-item">
-              <span>Mostrar Número da Sorte</span>
+              <span>mostrar número da sorte</span>
               <label class="switch">
-                <input type="checkbox" class="custom-checkbox" data-setting-key="luckyNumberEnabled" data-default-on="true">
+                <input type="checkbox" class="custom-checkbox" data-setting-key="luckyNumberEnabled" data-default-on="false">
                 <span class="slider"></span>
               </label>
             </div>
 
             <div class="setting-item">
-              <span>Pagebar Pequena</span>
+              <span>pagebar pequena</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="topbarMinimized" data-default-on="false">
                 <span class="slider"></span>
@@ -90,26 +90,26 @@
             </div>
 
             <div class="setting-item" id="custom-font-setting">
-              <span>Fonte Personalizada</span>
+              <span>fonte personalizada</span>
               <div class="control-group">
                 <input id="custom-font-input-br" type="file" accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" class="custom-file" data-setting-key="customFontData">
-                <label for="custom-font-input-br" class="custom-file-button">Selecionar Fonte</label>
+                <label for="custom-font-input-br" class="custom-file-button">selecionar fonte</label>
                 <span class="custom-file-label"></span>
-                <span class="custom-font-error" role="alert" hidden>Não foi possível salvar a fonte. Escolha um arquivo menor.</span>
+                <span class="custom-font-error" role="alert" hidden>não foi possível salvar a fonte. escolha um arquivo menor.</span>
               </div>
             </div>
 
             <div class="setting-item" id="custom-wallpaper-setting">
-              <span>Papel de Parede Customizado</span>
+              <span>papel de parede customizado</span>
               <div class="control-group">
                 <input id="custom-wallpaper-input-br" type="file" accept="image/*" class="custom-file" data-setting-key="customWallpaper">
-                <label for="custom-wallpaper-input-br" class="custom-file-button">Selecionar Arquivo</label>
+                <label for="custom-wallpaper-input-br" class="custom-file-button">selecionar arquivo</label>
                 <span class="custom-file-label" id="custom-wallpaper-filename"></span>
               </div>
             </div>
             
             <div class="setting-item">
-              <span>Fonte Negrita</span>
+              <span>fonte negrita</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="fontBold" data-default-on="false">
                 <span class="slider"></span>
@@ -117,135 +117,135 @@
             </div>
 
             <div class="setting-item">
-              <span>Layout dos widgets</span>
-              <button type="button" class="custom-file-button" id="open-home-widget-editor">Personalizar</button>
+              <span>layout dos widgets</span>
+              <button type="button" class="custom-file-button" id="open-home-widget-editor">personalizar</button>
             </div>
 
             <div class="setting-item">
-              <span>Fonte</span>
+              <span>fonte</span>
               <select class="custom-select" data-setting-key="fontFamily">
-                <option value="googlesansrounded">Google Sans</option>
-                <option value="adwaita">Adwaita</option>
-                <option value="sfpro">SF Pro</option>
-                <option value="inter">Inter</option>
-                <option value="plusjakarta" selected>Plus Jakarta</option>
-                <option value="arial">Arial</option>
-                <option value="custom">Fonte personalizada</option>
+                <option value="googlesansrounded">google sans</option>
+                <option value="adwaita">adwaita</option>
+                <option value="sfpro">sf pro</option>
+                <option value="inter">inter</option>
+                <option value="plusjakarta" selected>plus jakarta</option>
+                <option value="arial">arial</option>
+                <option value="custom">fonte personalizada</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Idioma</span>
+              <span>idioma</span>
               <select class="custom-select" data-setting-key="language">
-                <option value="en">English</option>
-                <option value="pt-br">Português (Brasil)</option>
+                <option value="en">english</option>
+                <option value="pt-br">português (brasil)</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Posição da Pagebar</span>
+              <span>posição da pagebar</span>
               <select class="custom-select" data-setting-key="topbarPosition">
-                <option value="top">Cima</option>
-                <option value="bottom">Baixo</option>
-                <option value="left">Esquerda</option>
-                <option value="right">Direita</option>
+                <option value="top">cima</option>
+                <option value="bottom">baixo</option>
+                <option value="left">esquerda</option>
+                <option value="right">direita</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Papel de Parede</span>
+              <span>papel de parede</span>
               <select class="custom-select" data-setting-key="wallpaper">
-                <option value="pattern">Padrão Escuro</option>
-                <option value="background.jpg">Céu</option>
-                <option value="setup.jpg">Setup do Windows 95</option>
-                <option value="water.jpg">Água do Windows 7</option>
-                <option value="Flowers.jpg">Flores do Windows 8</option>
-                <option value="Metro.jpg" selected>Metrô do Windows 8 (Padrão)</option>
-                <option value="custom">Personalizado</option>
-                <option value="no-bg">Nenhum</option>
+                <option value="pattern">padrão escuro</option>
+                <option value="background.jpg">céu</option>
+                <option value="setup.jpg">setup do windows 95</option>
+                <option value="water.jpg">água do windows 7</option>
+                <option value="Flowers.jpg">flores do windows 8</option>
+                <option value="Metro.jpg" selected>metrô do windows 8 (padrão)</option>
+                <option value="custom">personalizado</option>
+                <option value="no-bg">nenhum</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Cor de Acento</span>
+              <span>cor de acento</span>
               <select class="custom-select" data-setting-key="accentColor">
-                <option value="default">Azul</option>
-                <option value="navy">Azul Marinho</option>
-                <option value="nord">Nord</option>
-                <option value="auto" selected>Automático (Papel de parede)</option>
-                <option value="red">Vermelho</option>
-                <option value="orange">Laranja</option>
-                <option value="yellow">Amarelo</option>
-                <option value="green">Verde</option>
-                <option value="teal">Verde-azulado</option>
-                <option value="cyan">Ciano</option>
-                <option value="purple">Roxo</option>
-                <option value="pink">Rosa</option>
-                <option value="custom">Personalizada</option>
+                <option value="default">azul</option>
+                <option value="navy">azul marinho</option>
+                <option value="nord">nord</option>
+                <option value="auto" selected>automático (papel de parede)</option>
+                <option value="red">vermelho</option>
+                <option value="orange">laranja</option>
+                <option value="yellow">amarelo</option>
+                <option value="green">verde</option>
+                <option value="teal">verde-azulado</option>
+                <option value="cyan">ciano</option>
+                <option value="purple">roxo</option>
+                <option value="pink">rosa</option>
+                <option value="custom">personalizada</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Formato do relógio</span>
-              <select class="custom-select" data-setting-key="timeFormat" aria-label="Formato do relógio">
-                <option value="system" selected>Usar padrão do navegador</option>
+              <span>formato do relógio</span>
+              <select class="custom-select" data-setting-key="timeFormat" aria-label="formato do relógio">
+                <option value="system" selected>usar padrão do navegador</option>
                 <option value="12">12 horas</option>
                 <option value="24">24 horas</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Tema</span>
-              <select class="custom-select" data-setting-key="theme" aria-label="Tema">
-                <option value="auto" selected>Automático</option>
-                <option value="default">Padrão</option>
-                <option value="old">Antigo</option>
-                <option value="halloween">Halloween</option>
-                <option value="christmas">Natal</option>
-                <option value="material">Material 3</option>
+              <span>tema</span>
+              <select class="custom-select" data-setting-key="theme" aria-label="tema">
+                <option value="auto" selected>automático</option>
+                <option value="default">padrão</option>
+                <option value="old">antigo</option>
+                <option value="halloween">halloween</option>
+                <option value="christmas">natal</option>
+                <option value="material">material 3</option>
               </select>
             </div>
 
             <div class="setting-item" id="custom-accent-setting" style="display:none;">
-              <span>Cor de Acento Customizada</span>
-              <button type="button" class="custom-color" data-setting-key="customAccentColor" aria-haspopup="dialog" aria-expanded="false" aria-label="Escolher cor de acento customizada">
+              <span>cor de acento customizada</span>
+              <button type="button" class="custom-color" data-setting-key="customAccentColor" aria-haspopup="dialog" aria-expanded="false" aria-label="escolher cor de acento customizada">
                 <span class="custom-color-swatch" aria-hidden="true"></span>
-                <span class="custom-color-value">#5D94C2</span>
+                <span class="custom-color-value">#5d94c2</span>
               </button>
             </div>
 
             <div class="setting-item">
-              <span>Arredondamento</span>
-              <input class="experimental-range" type="range" min="0" max="24" step="1" value="14" data-setting-key="experimentalRoundness" data-unit="px" aria-label="Arredondamento da interface">
+              <span>arredondamento</span>
+              <input class="experimental-range" type="range" min="0" max="24" step="1" value="14" data-setting-key="experimentalRoundness" data-unit="px" aria-label="arredondamento da interface">
               <output>14px</output>
             </div>
             <div class="setting-item">
-              <span>Opacidade do conteúdo</span>
-              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="mainOpacity" data-unit="%" aria-label="Opacidade do conteúdo">
+              <span>opacidade do conteúdo</span>
+              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="mainOpacity" data-unit="%" aria-label="opacidade do conteúdo">
               <output>78%</output>
             </div>
             <div class="setting-item">
-              <span>Opacidade dos cartões</span>
-              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="cardOpacity" data-unit="%" aria-label="Opacidade dos cartões">
+              <span>opacidade dos cartões</span>
+              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="cardOpacity" data-unit="%" aria-label="opacidade dos cartões">
               <output>78%</output>
             </div>
             <div class="setting-item" id="boldness-intensity-setting" style="display:none;">
-              <span>Intensidade da negritude</span>
-              <input class="experimental-range" type="range" min="400" max="900" step="25" value="700" data-setting-key="experimentalBoldness" data-unit="" aria-label="Intensidade da negritude">
+              <span>intensidade da negritude</span>
+              <input class="experimental-range" type="range" min="400" max="900" step="25" value="700" data-setting-key="experimentalBoldness" data-unit="" aria-label="intensidade da negritude">
               <output>700</output>
             </div>
           </div>
 
           <div class="settings-section">
-            <h3>Desempenho</h3>
+            <h3>desempenho</h3>
 
             <div class="setting-item">
-              <span>Configurações de Desfoque</span>
-              <button type="button" class="custom-file-button" id="open-blur-settings-editor" aria-haspopup="dialog" aria-expanded="false">Customizar</button>
+              <span>configurações de desfoque</span>
+              <button type="button" class="custom-file-button" id="open-blur-settings-editor" aria-haspopup="dialog" aria-expanded="false">customizar</button>
             </div>
             
             <div class="setting-item">
-              <span>Reduzir Animações</span>
+              <span>reduzir animações</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="reducedAnimation" data-default-on="false">
                 <span class="slider"></span>
@@ -253,7 +253,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Modo Fraco</span>
+              <span>modo fraco</span>
               <label class="switch">
                 <input type="checkbox" id="potato-mode" class="custom-checkbox" data-setting-key="potatoEnabled" data-default-on="false" onchange="triggerPotatoMode(this)">
                 <span class="slider"></span>
@@ -262,10 +262,10 @@
           </div>
 
           <div class="settings-section experimental-settings-section" id="experimentalSettingsSection" hidden>
-            <h3>Modo Experimental</h3>
+            <h3>modo experimental</h3>
 
             <div class="setting-item" id="experimental-toggle-item">
-              <span>Ativar recursos experimentais</span>
+              <span>ativar recursos experimentais</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="experimentalFeaturesEnabled" data-default-on="false">
                 <span class="slider"></span>
@@ -275,7 +275,7 @@
           </div>
         </div>
         <div class="card-bg settings-reset-card">
-          <button class="custom-file-button" type="button" id="open-reset-settings-editor" aria-haspopup="dialog" aria-expanded="false">Restaurar uma configuração padrão</button>
+          <button class="custom-file-button" type="button" id="open-reset-settings-editor" aria-haspopup="dialog" aria-expanded="false">restaurar uma configuração padrão</button>
         </div>
     </div>
   </div>

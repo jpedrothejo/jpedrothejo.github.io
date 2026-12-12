@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>jpedro's Website - Settings</title>
+  <title>jpedro's website - settings</title>
   <link href="/scripts/style.css" rel="stylesheet" type="text/css" media="all">
   <link rel="icon" href="/images/favicon.png" />
   <script src="/scripts/settings.js"></script>
@@ -27,20 +27,20 @@
 <body>
   <div class="topnav">
     <a class="active" href="/" data-full-label="🏠" data-minimized-label="🏠">🏠</a>
-    <a href="/devices.html" data-full-label="Devices" data-minimized-label="📱">Devices</a>
-    <a href="/tools.html" data-full-label="Tools" data-minimized-label="🛠️">Tools</a>
-    <a href="/settings.html" data-full-label="Settings" data-minimized-label="⚙️">Settings</a>
-    <a class="minimize-btn" id="minimizeBtn" title="Minimize">−</a>
+    <a href="/devices.html" data-full-label="devices" data-minimized-label="📱">devices</a>
+    <a href="/tools.html" data-full-label="tools" data-minimized-label="🛠️">tools</a>
+    <a href="/settings.html" data-full-label="settings" data-minimized-label="⚙️">settings</a>
+    <a class="minimize-btn" id="minimizeBtn" title="minimize">−</a>
   </div>
   <div class="center-wrap">
     <div class="main settings-main">
-      <h1>Settings</h1>
+      <h1>settings</h1>
         <div class="settings" style="text-align: left;">
           <div class="settings-section">
-            <h3>Visual Settings</h3>
+            <h3>visual settings</h3>
 
             <div class="setting-item">
-              <span>Dark Mode</span>
+              <span>dark mode</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="darkModeEnabled" data-default-on="true">
                 <span class="slider"></span>
@@ -48,7 +48,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Show Social Labels</span>
+              <span>show social labels</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="socialLabelsEnabled"
                   data-default-on="true">
@@ -57,7 +57,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Show Descriptions</span>
+              <span>show descriptions</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="toolDescriptionsEnabled"
                   data-default-on="true">
@@ -66,7 +66,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Show Figcaptions</span>
+              <span>show figcaptions</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="showFigcaptions" data-default-on="true">
                 <span class="slider"></span>
@@ -74,15 +74,15 @@
             </div>
 
             <div class="setting-item">
-              <span>Show Lucky Number</span>
+              <span>show lucky number</span>
               <label class="switch">
-                <input type="checkbox" class="custom-checkbox" data-setting-key="luckyNumberEnabled" data-default-on="true">
+                <input type="checkbox" class="custom-checkbox" data-setting-key="luckyNumberEnabled" data-default-on="false">
                 <span class="slider"></span>
               </label>
             </div>
 
             <div class="setting-item">
-              <span>Small Pagebar</span>
+              <span>small pagebar</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="topbarMinimized" data-default-on="false">
                 <span class="slider"></span>
@@ -90,26 +90,26 @@
             </div>
 
             <div class="setting-item" id="custom-font-setting">
-              <span>Custom Font</span>
+              <span>custom font</span>
               <div class="control-group">
                 <input id="custom-font-input-en" type="file" accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf" class="custom-file" data-setting-key="customFontData">
-                <label for="custom-font-input-en" class="custom-file-button">Select Font</label>
+                <label for="custom-font-input-en" class="custom-file-button">select font</label>
                 <span class="custom-file-label"></span>
-                <span class="custom-font-error" role="alert" hidden>Font could not be saved. Choose a smaller file.</span>
+                <span class="custom-font-error" role="alert" hidden>font could not be saved. choose a smaller file.</span>
               </div>
             </div>
 
             <div class="setting-item" id="custom-wallpaper-setting">
-              <span>Custom Wallpaper</span>
+              <span>custom wallpaper</span>
               <div class="control-group">
                 <input id="custom-wallpaper-input" type="file" accept="image/*" class="custom-file" data-setting-key="customWallpaper">
-                <label for="custom-wallpaper-input" class="custom-file-button">Select File</label>
+                <label for="custom-wallpaper-input" class="custom-file-button">select file</label>
                 <span class="custom-file-label" id="custom-wallpaper-filename"></span>
               </div>
             </div>
             
             <div class="setting-item">
-              <span>Bold Font</span>
+              <span>bold font</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="fontBold" data-default-on="false">
                 <span class="slider"></span>
@@ -117,13 +117,13 @@
             </div>
 
             <div class="setting-item">
-              <span>Home Widgets</span>
-              <button type="button" class="custom-file-button" id="open-home-widget-editor">Customize</button>
+              <span>home widgets</span>
+              <button type="button" class="custom-file-button" id="open-home-widget-editor">customize</button>
             </div>
 
             <div class="gradient-settings" style="display:none; flex-direction:column; gap:8px; margin-bottom:12px;">
               <div class="setting-item">
-                <span>Custom Gradient Colors</span>
+                <span>custom gradient colors</span>
                 <label class="switch">
                   <input type="checkbox" class="custom-checkbox" data-setting-key="gradientCustomizeColors" data-default-on="false">
                   <span class="slider"></span>
@@ -132,130 +132,130 @@
             </div>
 
             <div class="setting-item">
-              <span>Font</span>
+              <span>font</span>
               <select class="custom-select" data-setting-key="fontFamily">
-                <option value="googlesansrounded">Google Sans</option>
-                <option value="adwaita">Adwaita</option>
-                <option value="sfpro">SF Pro</option>
-                <option value="inter">Inter</option>
-                <option value="plusjakarta" selected>Plus Jakarta</option>
-                <option value="arial">Arial</option>
-                <option value="custom">Custom Font</option>
+                <option value="googlesansrounded">google sans</option>
+                <option value="adwaita">adwaita</option>
+                <option value="sfpro">sf pro</option>
+                <option value="inter">inter</option>
+                <option value="plusjakarta" selected>plus jakarta</option>
+                <option value="arial">arial</option>
+                <option value="custom">custom font</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Language</span>
+              <span>language</span>
               <select class="custom-select" data-setting-key="language">
-                <option value="en">English</option>
-                <option value="pt-br">Português (Brasil)</option>
+                <option value="en">english</option>
+                <option value="pt-br">português (brasil)</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Pagebar Position</span>
+              <span>pagebar position</span>
               <select class="custom-select" data-setting-key="topbarPosition">
-                <option value="top">Top</option>
-                <option value="bottom">Bottom</option>
-                <option value="left">Left</option>
-                <option value="right">Right</option>
+                <option value="top">top</option>
+                <option value="bottom">bottom</option>
+                <option value="left">left</option>
+                <option value="right">right</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Wallpaper</span>
+              <span>wallpaper</span>
               <select class="custom-select" data-setting-key="wallpaper">
-                <option value="pattern">Dark Pattern</option>
-                <option value="background.jpg">Sky</option>
-                <option value="setup.jpg">Windows 95 Setup</option>
-                <option value="water.jpg">Windows 7 Water</option>
-                <option value="Flowers.jpg">Windows 8 Flowers</option>
-                <option value="Metro.jpg" selected>Windows 8 Metro (Default)</option>
-                <option value="custom">Custom</option>
-                <option value="no-bg">None</option>
+                <option value="pattern">dark pattern</option>
+                <option value="background.jpg">sky</option>
+                <option value="setup.jpg">windows 95 setup</option>
+                <option value="water.jpg">windows 7 water</option>
+                <option value="Flowers.jpg">windows 8 flowers</option>
+                <option value="Metro.jpg" selected>windows 8 metro (default)</option>
+                <option value="custom">custom</option>
+                <option value="no-bg">none</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Accent Color</span>
+              <span>accent color</span>
               <select class="custom-select" data-setting-key="accentColor">
-                <option value="default">Blue</option>
-                <option value="navy">Navy Blue</option>
-                <option value="nord">Nord</option>
-                <option value="auto" selected>Automatic (Wallpaper)</option>
-                <option value="red">Red</option>
-                <option value="orange">Orange</option>
-                <option value="yellow">Yellow</option>
-                <option value="green">Green</option>
-                <option value="teal">Teal</option>
-                <option value="cyan">Cyan</option>
-                <option value="purple">Purple</option>
-                <option value="pink">Pink</option>
-                <option value="custom">Custom</option>
+                <option value="default">blue</option>
+                <option value="navy">navy blue</option>
+                <option value="nord">nord</option>
+                <option value="auto" selected>automatic (wallpaper)</option>
+                <option value="red">red</option>
+                <option value="orange">orange</option>
+                <option value="yellow">yellow</option>
+                <option value="green">green</option>
+                <option value="teal">teal</option>
+                <option value="cyan">cyan</option>
+                <option value="purple">purple</option>
+                <option value="pink">pink</option>
+                <option value="custom">custom</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Clock Format</span>
-              <select class="custom-select" data-setting-key="timeFormat" aria-label="Clock format">
-                <option value="system" selected>Use browser default</option>
+              <span>clock format</span>
+              <select class="custom-select" data-setting-key="timeFormat" aria-label="clock format">
+                <option value="system" selected>use browser default</option>
                 <option value="12">12-hour</option>
                 <option value="24">24-hour</option>
               </select>
             </div>
 
             <div class="setting-item">
-              <span>Theme</span>
-              <select class="custom-select" data-setting-key="theme" aria-label="Theme">
-                <option value="auto" selected>Automatic</option>
-                <option value="default">Default</option>
-                <option value="old">Old</option>
-                <option value="halloween">Halloween</option>
-                <option value="christmas">Christmas</option>
-                <option value="material">Material 3</option>
+              <span>theme</span>
+              <select class="custom-select" data-setting-key="theme" aria-label="theme">
+                <option value="auto" selected>automatic</option>
+                <option value="default">default</option>
+                <option value="old">old</option>
+                <option value="halloween">halloween</option>
+                <option value="christmas">christmas</option>
+                <option value="material">material 3</option>
               </select>
             </div>
 
             <div class="setting-item" id="custom-accent-setting" style="display:none;">
-              <span>Custom Accent Color</span>
-              <button type="button" class="custom-color" data-setting-key="customAccentColor" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose custom accent color">
+              <span>custom accent color</span>
+              <button type="button" class="custom-color" data-setting-key="customAccentColor" aria-haspopup="dialog" aria-expanded="false" aria-label="choose custom accent color">
                 <span class="custom-color-swatch" aria-hidden="true"></span>
-                <span class="custom-color-value">#5D94C2</span>
+                <span class="custom-color-value">#5d94c2</span>
               </button>
             </div>
 
             <div class="setting-item">
-              <span>Roundness</span>
-              <input class="experimental-range" type="range" min="0" max="24" step="1" value="14" data-setting-key="experimentalRoundness" data-unit="px" aria-label="Interface roundness">
+              <span>roundness</span>
+              <input class="experimental-range" type="range" min="0" max="24" step="1" value="14" data-setting-key="experimentalRoundness" data-unit="px" aria-label="interface roundness">
               <output>14px</output>
             </div>
             <div class="setting-item">
-              <span>Main Opacity</span>
-              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="mainOpacity" data-unit="%" aria-label="Main opacity">
+              <span>main opacity</span>
+              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="mainOpacity" data-unit="%" aria-label="main opacity">
               <output>78%</output>
             </div>
             <div class="setting-item">
-              <span>Card Opacity</span>
-              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="cardOpacity" data-unit="%" aria-label="Card opacity">
+              <span>card opacity</span>
+              <input class="experimental-range" type="range" min="0" max="100" value="78" data-setting-key="cardOpacity" data-unit="%" aria-label="card opacity">
               <output>78%</output>
             </div>
             <div class="setting-item" id="boldness-intensity-setting" style="display:none;">
-              <span>Boldness Intensity</span>
-              <input class="experimental-range" type="range" min="400" max="900" step="25" value="700" data-setting-key="experimentalBoldness" data-unit="" aria-label="Boldness intensity">
+              <span>boldness intensity</span>
+              <input class="experimental-range" type="range" min="400" max="900" step="25" value="700" data-setting-key="experimentalBoldness" data-unit="" aria-label="boldness intensity">
               <output>700</output>
             </div>
           </div>
 
           <div class="settings-section">
-            <h3>Performance Settings</h3>
+            <h3>performance settings</h3>
 
             <div class="setting-item">
-              <span>Blur Settings</span>
-              <button type="button" class="custom-file-button" id="open-blur-settings-editor" aria-haspopup="dialog" aria-expanded="false">Customize</button>
+              <span>blur settings</span>
+              <button type="button" class="custom-file-button" id="open-blur-settings-editor" aria-haspopup="dialog" aria-expanded="false">customize</button>
             </div>
 
             <div class="setting-item">
-              <span>Reduced Animation</span>
+              <span>reduced animation</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="reducedAnimation" data-default-on="false">
                 <span class="slider"></span>
@@ -263,7 +263,7 @@
             </div>
 
             <div class="setting-item">
-              <span>Low-End Mode</span>
+              <span>low-end mode</span>
               <label class="switch">
                 <input type="checkbox" id="potato-mode" class="custom-checkbox" data-setting-key="potatoEnabled" data-default-on="false" onchange="triggerPotatoMode(this)">
                 <span class="slider"></span>
@@ -272,10 +272,10 @@
           </div>
 
           <div class="settings-section experimental-settings-section" id="experimentalSettingsSection" hidden>
-            <h3>Experimental</h3>
+            <h3>experimental</h3>
 
             <div class="setting-item" id="experimental-toggle-item">
-              <span>Experimental Features</span>
+              <span>experimental features</span>
               <label class="switch">
                 <input type="checkbox" class="custom-checkbox" data-setting-key="experimentalFeaturesEnabled" data-default-on="false">
                 <span class="slider"></span>
@@ -285,7 +285,7 @@
           </div>
         </div>
         <div class="card-bg settings-reset-card">
-          <button class="custom-file-button" type="button" id="open-reset-settings-editor" aria-haspopup="dialog" aria-expanded="false">Reset a setting to default</button>
+          <button class="custom-file-button" type="button" id="open-reset-settings-editor" aria-haspopup="dialog" aria-expanded="false">reset a setting to default</button>
         </div>
       </div>
   </div>
