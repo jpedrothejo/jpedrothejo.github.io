@@ -355,7 +355,7 @@ function showExperimentalUnlockDialog() {
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (passwordInput.value !== 'jpedro') {
+    if (passwordInput.value !== 'aurora') {
       error.textContent = portuguese ? 'senha incorreta.' : 'incorrect password.';
       passwordInput.select();
       return;
