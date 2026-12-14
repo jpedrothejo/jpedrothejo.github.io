@@ -640,6 +640,11 @@ function syncAutoAccentOption() {
   const option = select?.querySelector('option[value="auto"]');
   if (!option) return;
   const material = isMaterialThemeSelected();
+  const root = document.documentElement;
+  const fromTheme = root.matches('.theme-aurora, .theme-holo');
+  option.textContent = root.lang.startsWith('pt')
+    ? (fromTheme ? 'automático (tema)' : 'automático (papel de parede)')
+    : (fromTheme ? 'automatic (theme)' : 'automatic (wallpaper)');
   option.hidden = material;
   option.disabled = material;
   const stored = localStorage.getItem('accentColor') || 'auto';
@@ -652,6 +657,7 @@ function applyAccentColor() {
   if (accent === 'auto' && isMaterialThemeSelected()) accent = 'nord';
   const root = document.documentElement;
   const holidayTheme = root.matches('.holiday-christmas, .holiday-halloween');
+  const themeAccent = accent === 'auto' && root.matches('.theme-aurora, .theme-holo');
   const accentSetting = document.querySelector('[data-setting-key="accentColor"]')?.closest('.setting-item');
   if (accentSetting) accentSetting.hidden = holidayTheme;
   const customAccentSetting = document.getElementById('custom-accent-setting');
@@ -659,7 +665,8 @@ function applyAccentColor() {
 
   root.classList.remove('accent-navy', 'accent-nord', 'accent-custom');
   const customColor = localStorage.getItem('customAccentColor') || '#5d94c2';
-  const accentHex = accent === 'custom' ? customColor : accent === 'auto' ? getAutoAccentHex() : accentSeeds[accent];
+  let accentHex = accent === 'custom' ? customColor : accentSeeds[accent];
+  if (accent === 'auto' && !themeAccent) accentHex = getAutoAccentHex();
   const colorMatch = accentHex ? /^#([0-9a-f]{6})$/i.exec(accentHex) : null;
   const customProperties = [
     '--accent-color-primary', '--accent-color-primary-opaque', '--accent-color-hover',
@@ -684,7 +691,9 @@ function applyAccentColor() {
     root.style.setProperty('--accent-color-link', `rgb(${linkColor.join(', ')})`);
   } else {
     customProperties.forEach(property => root.style.removeProperty(property));
-    if (accent === 'navy' || accent === 'nord' || accent === 'auto') root.classList.add(`accent-${accent === 'auto' ? 'nord' : accent}`);
+    if (!themeAccent && (accent === 'navy' || accent === 'nord' || accent === 'auto')) {
+      root.classList.add(`accent-${accent === 'auto' ? 'nord' : accent}`);
+    }
   }
 }
 
@@ -1056,7 +1065,7 @@ function migrateMaterialTheme() {
 function applyTheme() {
   migrateMaterialTheme();
   const savedTheme = localStorage.getItem('theme') || 'auto';
-  const validThemes = ['auto', 'default', 'old', 'halloween', 'christmas', 'material'];
+  const validThemes = ['auto', 'default', 'old', 'halloween', 'christmas', 'material', 'aurora', 'holo'];
   const theme = validThemes.includes(savedTheme) ? savedTheme : 'auto';
   const activeTheme = theme === 'auto' ? getAutomaticTheme() : theme;
   const root = document.documentElement;
@@ -1065,6 +1074,8 @@ function applyTheme() {
   root.classList.toggle('holiday-halloween', activeTheme === 'halloween');
   root.classList.toggle('holiday-christmas', activeTheme === 'christmas');
   root.classList.toggle('theme-old', activeTheme === 'old');
+  root.classList.toggle('theme-aurora', activeTheme === 'aurora');
+  root.classList.toggle('theme-holo', activeTheme === 'holo');
   root.classList.toggle('theme-material', materialMode !== null);
   root.classList.toggle('material-dark', materialMode === 'dark');
   root.classList.toggle('material-light', materialMode === 'light');
